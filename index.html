@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PRABHU MEDICALS</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ============ SPLASH ============ -->
+  <section id="splash" class="section splash-bg">
+    <div class="splash-card">
+      <div class="logo-wrap">
+        <svg class="heart" viewBox="0 0 32 29.6" aria-hidden="true">
+          <path d="M23.6,0c-3.4,0-6.4,2-7.6,5C14.8,2,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,4.2,3.2,7.8,8,12.2L16,29.6l8-9c4.8-4.4,8-8,8-12.2C32,3.8,28.2,0,23.6,0z"/>
+        </svg>
+        <svg class="cross" viewBox="0 0 64 64" aria-hidden="true">
+          <line x1="10" y1="32" x2="54" y2="32" stroke="white" stroke-width="6"/>
+          <line x1="32" y1="10" x2="32" y2="54" stroke="white" stroke-width="6"/>
+        </svg>
+      </div>
+      <h1 id="splashText" class="typing">PRABHU MEDICALS</h1>
+      <p class="tagline">Fast • Simple • Accurate</p>
+    </div>
+  </section>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="login" class="section login-bg hidden">
+    <div class="container">
+      <h2 class="title">Welcome</h2>
+      <div class="grid-3">
+        <!-- Customer -->
+        <div class="card">
+          <h3>Customer</h3>
+          <p class="muted">Reserve medicines & manage My Health Records.</p>
+          <div class="stack">
+            <input id="custName" class="input" placeholder="Your name (required)"/>
+          </div>
+          <div class="stack">
+            <label class="label">Date of Birth</label>
+            <input id="custDOB" class="input" type="date" />
+            <label class="mini-link"><input id="noDOB" type="checkbox"/> I don’t know my DOB — I will enter age</label>
+          </div>
+          <div class="stack" id="ageWrap" style="display:none">
+            <label class="label">Age (years)</label>
+            <input id="custAge" class="input" type="number" min="1" max="120" placeholder="Enter age"/>
+          </div>
+          <button id="btnCust" class="btn green">Enter as Customer</button>
+        </div>
+
+        <!-- Employee -->
+        <div class="card">
+          <h3>Employee</h3>
+          <p class="muted">Billing by barcode. Add/Update medicines.</p>
+          <input id="empPass" class="input" type="password" placeholder="Enter your password"/>
+          <button id="btnEmp" class="btn blue">Login Employee</button>
+        </div>
+
+        <!-- Admin -->
+        <div class="card">
+          <h3>Admin</h3>
+          <p class="muted">Full inventory, bookings, sales & security.</p>
+          <input id="admPass" class="input" type="password" placeholder="Enter your password"/>
+          <button id="btnAdm" class="btn purple">Login Admin</button>
+        </div>
+      </div>
+      <p class="muted mt8 center mini">Tip: Only one customer profile can use My Health Records on this device.</p>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOMER ============ -->
+  <section id="customer" class="section light-bg hidden">
+    <header class="topbar">
+      <div class="brand">👤 <span id="custHello">Customer</span></div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="cust-hr">My Health Records</button>
+        <button class="tab" data-tab="cust-shop">Reserve Medicines</button>
+        <button class="tab" data-tab="cust-orders">Order History</button>
+      </nav>
+      <button class="btn ghost" id="logoutCust">Logout</button>
+    </header>
+
+    <!-- My Health Records -->
+    <div id="cust-hr" class="tabpanel active">
+      <div class="container narrow">
+        <div class="card">
+          <h3>Hello, <span id="custNameDisplay">Friend</span> 👋 <span class="muted">(Age: <span id="custAgeDisplay">–</span>)</span></h3>
+          <p class="muted mini">Health insights are calculated using age-aware ranges. This is general guidance, not a medical diagnosis.</p>
+          <div class="divider"></div>
+          <div class="row gap">
+            <input id="hrSearch" class="input" placeholder="Search a test (e.g., TSH, LDL, HbA1c, Creatinine)"/>
+            <button id="hrSearchBtn" class="btn blue">Find</button>
+          </div>
+          <div id="hrCategories" class="chip-row mt8"></div>
+          <div id="hrResults" class="chip-row"></div>
+          <div id="hrFrequent" class="chip-row"></div>
+        </div>
+
+        <div class="card">
+          <div class="row gap">
+            <div class="stack">
+              <label class="label">Selected Test</label>
+              <input id="hrSelected" class="input" readonly placeholder="Pick a test above"/>
+            </div>
+            <div class="stack" id="hrValueWrap">
+              <label class="label">Value</label>
+              <input id="hrValue" class="input" type="number" step="0.01" placeholder="Enter value"/>
+            </div>
+            <div class="stack">
+              <label class="label">Date & Time</label>
+              <input id="hrWhen" class="input" type="datetime-local"/>
+            </div>
+          </div>
+          <button id="hrAddBtn" class="btn green">Add Record</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>History</h3>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Date</th><th>Value</th><th>Status</th><th>Advice</th></tr></thead>
+                <tbody id="hrTableBody"></tbody>
+              </table>
+            </div>
+            <div class="row gap">
+              <button id="hrExport" class="btn ghost">📄 Export as PDF</button>
+              <button id="hrResetProfile" class="btn red">Reset Profile</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Trend</h3>
+            <canvas id="hrChart" height="220"></canvas>
+            <div class="divider"></div>
+            <h4>Compare Two Records</h4>
+            <div class="row gap">
+              <select id="hrCompareA" class="input"></select>
+              <select id="hrCompareB" class="input"></select>
+            </div>
+            <div id="hrCompareOut" class="muted mt8"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reserve Medicines -->
+    <div id="cust-shop" class="tabpanel hidden">
+      <div class="container narrow">
+        <div class="card">
+          <div class="row gap">
+            <input id="shopSearch" class="input" placeholder="Search medicine by name or barcode"/>
+            <button id="shopSearchBtn" class="btn blue">Search</button>
+          </div>
+          <div id="shopResults" class="list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Reservation Cart</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr></thead>
+              <tbody id="shopCartBody"></tbody>
+            </table>
+          </div>
+          <div class="row space-between">
+            <div class="muted">Cash on pickup only</div>
+            <div class="strong">Grand Total: ₹<span id="shopTotal">0.00</span></div>
+          </div>
+          <div class="row gap mt8">
+            <input id="pickupDate" type="date" class="input"/>
+            <select id="pickupHour" class="input" style="max-width:110px"></select>
+            <select id="pickupMinute" class="input" style="max-width:110px"></select>
+            <select id="pickupAmpm" class="input" style="max-width:110px">
+              <option>AM</option><option>PM</option>
+            </select>
+            <button id="confirmBooking" class="btn green">Confirm Booking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order History -->
+    <div id="cust-orders" class="tabpanel hidden">
+      <div class="container narrow">
+        <div class="card">
+          <h3>Order History</h3>
+          <div id="orderList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EMPLOYEE ============ -->
+  <section id="employee" class="section light-bg hidden">
+    <header class="topbar">
+      <div class="brand">🧑‍💼 Employee</div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="emp-bill">Billing (Barcode)</button>
+        <button class="tab" data-tab="emp-edit">Add / Update Medicine</button>
+      </nav>
+      <button class="btn ghost" id="logoutEmp">Logout</button>
+    </header>
+
+    <div id="emp-bill" class="tabpanel active">
+      <div class="container narrow">
+        <div class="card">
+          <div class="row gap">
+            <input id="billBarcode" class="input" placeholder="Enter barcode"/>
+            <input id="billQty" type="number" min="1" value="1" class="input" style="max-width:120px"/>
+            <button id="billAdd" class="btn blue">Add Item</button>
+          </div>
+          <div class="muted">Scanner integration (future).</div>
+        </div>
+
+        <div class="card">
+          <h3>Bill Items</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr></thead>
+              <tbody id="billBody"></tbody>
+            </table>
+          </div>
+          <div class="row space-between">
+            <div class="muted">Cash only</div>
+            <div class="strong">Total: ₹<span id="billTotal">0.00</span></div>
+          </div>
+          <button id="completeSale" class="btn green mt8">Complete Cash Sale</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="emp-edit" class="tabpanel hidden">
+      <div class="container narrow">
+        <div class="card">
+          <h3>Add / Update Medicine</h3>
+          <div class="grid-3">
+            <input id="medBarcodeE" class="input" placeholder="Barcode"/>
+            <input id="medNameE" class="input" placeholder="Name"/>
+            <input id="medPriceE" class="input" type="number" step="0.01" placeholder="Price (₹)"/>
+            <input id="medStockE" class="input" type="number" placeholder="Stock"/>
+            <input id="medExpiryE" class="input" type="date" placeholder="Expiry"/>
+            <button id="saveMedE" class="btn blue">Save</button>
+          </div>
+          <p class="muted mt8">Employees can add/update only. No sales data access.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section id="admin" class="section light-bg hidden">
+    <header class="topbar">
+      <div class="brand">🛡️ Admin</div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="adm-inv">Inventory</button>
+        <button class="tab" data-tab="adm-book">Bookings</button>
+        <button class="tab" data-tab="adm-sales">Sales</button>
+        <button class="tab" data-tab="adm-sec">Password Reset</button>
+      </nav>
+      <button class="btn ghost" id="logoutAdm">Logout</button>
+    </header>
+
+    <div id="adm-inv" class="tabpanel active">
+      <div class="container">
+        <div class="card">
+          <h3>Add / Update Medicine</h3>
+          <div class="grid-5">
+            <input id="medBarcode" class="input" placeholder="Barcode"/>
+            <input id="medName" class="input" placeholder="Name"/>
+            <input id="medPrice" class="input" type="number" step="0.01" placeholder="Price (₹)"/>
+            <input id="medStock" class="input" type="number" placeholder="Stock"/>
+            <input id="medExpiry" class="input" type="date" placeholder="Expiry"/>
+            <button id="saveMed" class="btn blue">Save</button>
+            <button id="delMed" class="btn ghost">Delete</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row space-between">
+            <h3>All Medicines</h3>
+            <input id="invSearch" class="input" placeholder="Search name or barcode" style="max-width:280px"/>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Barcode</th><th>Name</th><th>Price</th><th>Stock</th><th>Expiry</th><th>Status</th></tr></thead>
+              <tbody id="invBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="adm-book" class="tabpanel hidden">
+      <div class="container">
+        <div class="card">
+          <h3>Customer Bookings</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Customer</th><th>Items</th><th>Pickup</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="bookBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="adm-sales" class="tabpanel hidden">
+      <div class="container">
+        <div class="card">
+          <h3>Sales Summary</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Date/Time</th><th>Items</th><th>Total</th></tr></thead>
+              <tbody id="salesBody"></tbody>
+            </table>
+          </div>
+          <div class="row space-between mt8">
+            <div class="muted">Cash only billing</div>
+            <div class="strong">Total Sales: ₹<span id="salesTotal">0.00</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="adm-sec" class="tabpanel hidden">
+      <div class="container narrow">
+        <div class="card">
+          <h3>Password Reset (Admin Only)</h3>
+          <p class="muted">Enter security PIN to send OTP to <b>9902147053</b> or <b>9008336890</b>. Only Admin can change passwords.</p>
+          <div class="grid-3">
+            <input id="secPin" class="input" type="password" placeholder="Security PIN (hidden)"/>
+            <button id="sendOtp" class="btn blue">Send OTP</button>
+            <input id="otpIn" class="input" placeholder="Enter OTP"/>
+            <select id="whichPass" class="input">
+              <option value="admin">Admin Password</option>
+              <option value="employee">Employee Password</option>
+            </select>
+            <input id="newPass" class="input" type="password" placeholder="New Password"/>
+            <button id="applyPass" class="btn green">Apply</button>
+          </div>
+          <p id="otpInfo" class="muted mt8"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Libs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- App -->
+  <script src="script.js"></script>
+</body>
+</html>
